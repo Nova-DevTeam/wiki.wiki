@@ -14,7 +14,7 @@
 ***
 ## Adding a new type
 When you build a new GraphQL API, the first thing you need to do is to add a GraphQL type.
-We define it in {type_name}.schema.ts` file stored in `src/schema`. You may want to add a sub-directory if you are going to add many related types.
+We define it in `{type_name}.schema.ts` file stored in `src/schema`. You may want to add a sub-directory if you are going to add many related types.
 
 ### Let's see with a basic example for a blog post:
 First, you create `post.schema.ts` file with this content:
