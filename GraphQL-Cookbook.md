@@ -127,10 +127,10 @@ class PostService {
   }
 
   async update(input: PostInput) {
-    // Load Post input
+    // Load input fields
     const { id, title, content, likes } = input;
 
-    // Save Post model in mongoose
+    // Find and update the post with new fields
     const postModel = await PostModel.findOneAndUpdate(
       { _id: id },
       {
