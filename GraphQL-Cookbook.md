@@ -55,9 +55,9 @@ export const PostModel = getModelForDb(
 );
 ```
 * `getModelForClass()` compiled a given class (`Post`) into a mongoose model
-* `getModelForDb()` is used to be able to store model on different database
+* `getModelForDb()` is used to be able to store model on different database (`@return` the model)
 
-> At Nova, you can store model on **two** different DB: `default` & `trading_bot`
+> At Nova, you can store models on **two** different DBs: `default` & `trading_bot`
 
 
 > At this moment you have a Type, but in order to use it you must also implement a Resolver that will transform internal data structures to GraphQL entity.
