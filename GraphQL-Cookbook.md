@@ -2,8 +2,8 @@
 * [Adding new Type](#adding-a-new-type)
 * [Adding type resolver](#adding-resolver)
 * [Adding custom field resolver](#adding-custom-field-resolver)
+* [Adding One-to-One connection](#adding-one-to-one-connection)
 * [Adding One-to-Many connections](#adding-one-to-many-connections)
-* [Adding Many-to-One connections](#adding-many-to-one-connections)
 * [Adding Mutations](#adding-mutations)
 
 ***
