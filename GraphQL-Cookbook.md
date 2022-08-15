@@ -48,8 +48,3 @@ export class Post {
   likes: number
 }
 ```
-***
-
-***
-
-***
