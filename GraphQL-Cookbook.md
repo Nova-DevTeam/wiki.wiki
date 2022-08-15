@@ -2,11 +2,10 @@
 
 * [Introduction](#introduction)
 * [Adding new Type](#adding-a-new-type)
-* [Adding type resolver](#adding-resolver)
-* [Adding custom field resolver](#adding-custom-field-resolver)
+* [Adding new type resolver](#adding-resolver)
 * [Adding One-to-One connection](#adding-one-to-one-connection)
 * [Adding One-to-Many connections](#adding-one-to-many-connections)
-* [Adding Mutations](#adding-mutations)
+* [Adding custom field resolver](#adding-custom-field-resolver)
 
 ***
 ## Introduction
