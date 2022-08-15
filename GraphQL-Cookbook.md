@@ -60,7 +60,30 @@ export const PostModel = getModelForDb(
 > At Nova, you can store models on **two** different DBs: `default` & `trading_bot`
 
 
-At this moment you have a **Type**, but in order to use it you must also implement a **Resolver** that will transform internal data structures into GraphQL entity.
+At this moment you have a **Type**, but in order to use it you must also implement a **Resolver** that will transform internal data structures into GraphQL entity. 
+
+But before going to the next step, we need to define an input for our GraphQL type. Without it, GraphQL would not know what data to ask for as input, in order to create a new Post. There are different methods to do this. Here is one of them:
+
+Still in our `post.schema.ts` file, add the following code:
+
+```typescript
+@InputType()
+export class PostInput {
+  @Field({ nullable: true })
+  id?: ObjectId;
+
+  @Field(() => String)
+  title: string;
+
+  @Field(() => String)
+  content: string;
+
+  @Field(() => Int, { nullable: true })
+  likes: number;
+}
+```
+
+Here we go 🚀  ! Good job. Let's go to the next step !
 
 ***
 ## Adding Resolver
