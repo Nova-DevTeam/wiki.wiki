@@ -17,7 +17,7 @@ When you build a new GraphQL API, the first thing you need to do is to add a Gra
 
 We define it in `{type_name}.schema.ts` file stored in `src/schema`. You may want to add a sub-directory if you are going to add many related types.
 
-### Let's see with a basic example for a blog post:
+#### Let's see with a basic example for a blog post:
 First, you create `post.schema.ts` file with this content:
 
 ```typescript
@@ -62,3 +62,104 @@ export const PostModel = getModelForDb(
 
 
 At this moment you have a **Type**, but in order to use it you must also implement a **Resolver** that will transform internal data structures into GraphQL entity.
+
+***
+## Adding Resolver
+
+Now you want a code that would fetch a `Post` from **MongoDB** and render it to user.
+So, let's create `post.resolvers.ts` file stored in `src/resolvers`.
+
+```typescript
+@Resolver(() => Post)
+export default class PostResolver {
+  constructor(private postService: PostService) {
+    this.postService = new PostService();
+  }
+
+  @Query(() => Post)
+  post(
+    @Arg("postId", () => ObjectIdScalar) postId: ObjectId
+  ) {
+    return this.postService.find(postId);
+  }
+
+  @Query(() => [Post])
+  posts() {
+    return this.postService.findAll();
+  }
+
+  @Mutation(() => Post)
+  createPost(
+    @Arg("input") input: PostInput
+  ): Promise<Post> {
+    return this.postService.create(input);
+  }
+
+  @Mutation(() => Post)
+  updatePost(
+    @Arg("input") input: PostInput,
+    @Ctx() ctx: Context
+  ): Promise<Post> {
+    return this.postService.update(input, ctx);
+  }
+
+  @Mutation(() => Boolean)
+  deletePost(
+    @Arg("postId", () => ObjectIdScalar) postId: ObjectId,
+    @Ctx() ctx: Context
+  ): Promise<boolean | undefined> {
+    return this.postService.delete(postId, ctx);
+  }
+}
+```
+
+As you can see in the code above, there is no implemented logic. You have only told **GraphQL** how to resolve your type (`Post`). 
+
+The logic of resolvers is located in the services package (also called repository).
+
+Let's start by creating a new class `post.service.ts` in `src/service`:
+
+```typescript
+class PostService {
+  async create(input: PostInput) {
+    return new PostModel({
+      ...input,
+    } as Post
+  }
+
+  async update(input: PostInput) {
+    // Load Post input
+    const { id, title, content, likes } = input;
+
+    // Save Post model in mongoose
+    const postModel = await PostModel.findOneAndUpdate(
+      { _id: id },
+      {
+        title,
+        content,
+        likes,
+      },
+      { runValidators: true, new: true } // Tell MongoDB to return the updated Post
+    );
+
+    if (!postModel) throw new Error('Post not found.')
+    return postModel
+  }
+
+  async delete(postId: ObjectId) {
+    const deletedPost = await PostModel.findOneAndDelete({ _id: postId })
+    if (!deletedPost) throw new Error('Post not found.')
+    return true
+  }
+
+  async findAll() {
+    return PostModel.find({})
+  }
+
+  async find(_id: ObjectId) {
+    return PostModel.findById(_id)
+  }
+}
+
+export default PostService
+```
