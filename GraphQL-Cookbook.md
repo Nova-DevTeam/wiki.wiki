@@ -46,7 +46,8 @@ export class Post {
   likes: number
 }
 ```
-Now, you need to export your model to _MongoDB_. 
+
+Now, you can initialize and retrieve you model from _MongoDB_ by adding this code to the model class:
 
 ```typescript
 export const PostModel = getModelForDb(
@@ -60,4 +61,4 @@ export const PostModel = getModelForDb(
 > At Nova, you can store models on **two** different DBs: `default` & `trading_bot`
 
 
-> At this moment you have a Type, but in order to use it you must also implement a Resolver that will transform internal data structures to GraphQL entity.
+At this moment you have a **Type**, but in order to use it you must also implement a **Resolver** that will transform internal data structures into GraphQL entity.
