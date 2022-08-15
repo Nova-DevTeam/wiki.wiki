@@ -187,6 +187,20 @@ class PostService {
 export default PostService
 ```
 
+The rocket is ready for the shift 🚀 ! All you have to do is to make the launch pad operational. To do so, go to `src/resolvers/index.ts` and define your new resolver:
+
+```typescript
+...
+import PostResolver from './post.resolvers'
+
+export const resolvers = [
+  ...,
+  PostResolver,
+] as const
+```
+
+You're done 🔥 ! You can go to [http://localhost:8000/graphql](http://localhost:8000/graphql) and try your queries in the playground.
+
 ***
 ## Documentation
 If you want to learn more about how to build on top of `nova-api`. Take a look at this:
