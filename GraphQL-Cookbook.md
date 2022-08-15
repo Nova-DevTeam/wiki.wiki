@@ -6,6 +6,7 @@
 * [Adding One-to-One connection](#adding-one-to-one-connection)
 * [Adding One-to-Many connections](#adding-one-to-many-connections)
 * [Adding custom field resolver](#adding-custom-field-resolver)
+* [Documentation](#documentation)
 
 ***
 ## Introduction
@@ -185,3 +186,10 @@ class PostService {
 
 export default PostService
 ```
+
+***
+## Documentation
+If you want to learn more about how to build on top of `nova-api`. Take a look at this:
+1. [Type-GraphQL](https://typegraphql.com/docs/introduction.html)
+2. [Mongoose](https://mongoosejs.com/docs/guide.html)
+
