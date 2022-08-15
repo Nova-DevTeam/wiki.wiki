@@ -42,7 +42,7 @@ export class Post {
   content: string
 
   @Field(() => Int, { nullable: false })
-  @Property({ required: true, default: 0 })
+  @Property({ required: true, default: 0 }) // set a default value when creating a new Post object
   likes: number
 }
 ```
