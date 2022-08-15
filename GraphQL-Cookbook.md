@@ -187,7 +187,11 @@ class PostService {
 export default PostService
 ```
 
-The rocket is ready for the shift 🚀 ! All you have to do is to make the launch pad operational. To do so, go to `src/resolvers/index.ts` and define your new resolver:
+The rocket is ready for the shift 🚀 ! 
+
+All you have to do is to make the launch pad operational. 
+
+To do so, go to `src/resolvers/index.ts` and define your new resolver:
 
 ```typescript
 ...
