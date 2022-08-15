@@ -46,3 +46,5 @@ export class Post {
   likes: number
 }
 ```
+
+> At this moment you have a Type, but in order to use it you must also implement a Resolver that will transform internal data structures to GraphQL entity. See section below
