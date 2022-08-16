@@ -145,6 +145,9 @@ Let's start by creating a new class `post.service.ts` in `src/service`:
 ```typescript
 class PostService {
   async create(input: PostInput) {
+
+    // some extra logic...
+
     return new PostModel({
       ...input,
     } as Post
@@ -153,6 +156,8 @@ class PostService {
   async update(input: PostInput) {
     // Load input fields
     const { id, title, content, likes } = input;
+
+    // some extra logic...
 
     // Find and update the post with new fields
     const postModel = await PostModel.findOneAndUpdate(
@@ -183,7 +188,6 @@ class PostService {
     return PostModel.findById(_id)
   }
 }
-
 export default PostService
 ```
 
