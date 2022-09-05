@@ -11,7 +11,5 @@
    `git pull --rebase master`
 
 
-4. Push your updates
-
-   `git push -f`
+4. Push your updates with `git push -f`
 
