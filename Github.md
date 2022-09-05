@@ -1,0 +1,1 @@
+1. Create a branch derived from `master`: `git fetch origin && git checkout -b [branch_name] origin/master`
