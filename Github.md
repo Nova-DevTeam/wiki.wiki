@@ -13,3 +13,6 @@
 
 4. Push your updates with `git push -f`
 
+
+Then open a Pull Request, a merge on master triggers an immediate deployment in production
+
