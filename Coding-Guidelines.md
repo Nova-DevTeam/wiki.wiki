@@ -1,6 +1,6 @@
 ### Python
- - [Python](Nova Python)
- - [Python](Nova Algo)
+ - [Python](Python)
+ - [Python](Algo)
 
 
 ### Java
