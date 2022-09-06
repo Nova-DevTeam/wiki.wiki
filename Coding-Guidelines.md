@@ -1,9 +1,4 @@
-### Python
+### Coming Soon
  - [Python](Python)
-
-
-### Java
  - [Java](Java)
-
-### React
  - [React](React)
