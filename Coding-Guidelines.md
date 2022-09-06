@@ -1,5 +1,10 @@
-### Coming soon 
+### Python
+ - [Python](Nova Python)
+ - [Python](Nova Algo)
 
- - [Python](Python)
+
+### Java
  - [Java](Java)
+
+### React
  - [React](React)
