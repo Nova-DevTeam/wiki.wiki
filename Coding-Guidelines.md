@@ -1,6 +1,5 @@
 ### Python
  - [Python](Python)
- - [Python](Algo)
 
 
 ### Java
